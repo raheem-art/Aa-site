@@ -1,1 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
 
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  overflow: hidden;
+  color: white;
+}
+
+/* NETFLIX INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+  animation: fadeOut 1s ease 4s forwards;
+}
+
+#logo {
+  font-size: 50px;
+  font-weight: bold;
+  color: #ff69b4;
+  letter-spacing: 5px;
+  animation: zoomIn 2s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* MAIN BACKGROUND */
+#app {
+  display: none;
+  background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+  min-height: 100vh;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND PARTICLES */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -3;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  color: #ff4d88;
+  animation: fall 4s linear forwards;
+  pointer-events: none;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* BEAR */
+#bear {
+  position: fixed;
+  bottom: 20px;
+  left: -100px;
+  font-size: 40px;
+  animation: walk 12s linear infinite;
+}
+@keyframes walk {
+  0% { left: -100px; }
+  100% { left: 110vw; }
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BUTTON */
+button {
+  background: #ff69b4;
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* CHAT */
+#chatBox {
+  width: 90%;
+  max-width: 400px;
+  height: 400px;
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  padding: 10px;
+  border-radius: 15px;
+  max-width: 70%;
+}
+
+.me { background: #ff69b4; color: white; align-self: flex-end; }
+.her { background: #f1f1f1; align-self: flex-start; }
+
+/* CARDS */
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  width: 90%;
+  max-width: 600px;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* GIFT */
+.hidden { display: none; }
+
+#gifts {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  color: black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 NETFLIX INTRO -->
+<div id="intro">
+  <div id="logo">TUDUM</div>
+</div>
+
+<!-- 🎵 MUSIC (RESTORED) -->
+<iframe
+  id="music"
+  width="0"
+  height="0"
+  allow="autoplay">
+</iframe>
+
+<div id="app">
+
+<canvas id="bg"></canvas>
+<div id="bear">🐻</div>
+
+<!-- START -->
+<div id="start" class="screen active">
+  <h1>He brat open this 😌❤️</h1>
+  <button onclick="goChat()">Open</button>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="screen">
+  <h2>💬 Us</h2>
+  <div id="chatBox"></div>
+  <button onclick="goLetter()">Continue</button>
+</div>
+
+<!-- LETTER (YOUR ORIGINAL RESTORED) -->
+<div id="letter" class="screen">
+  <h2>💌</h2>
+
+  <p>
+  I can't even put into words how I feel, I can only feel it, but I guess that's what makes this feeling special.<br><br>
+
+  I love you and I know I say that a lot, but sometimes I feel like the words aren't enough. Sometimes I wish I could put you in my heart to feel what I feel with me. I wish I could merge you with my soul so you can experience the warmth you bring to it. I think a lot about you, and I don't just mean the fantasies. I think a lot about how bright the world seems when you're around and how quiet everywhere becomes, almost as if you're the only one in existence.<br><br>
+
+  Oh, even the words I speak right now aren't enough. I contemplated writing this because I feel like it already minimizes the feeling, because no words are enough to describe it.<br><br>
+
+  You make me wish I was a poet. Maybe if I were, I would know the right words to speak, but even if I can't say those words, I promise you I always feel them.<br><br>
+
+  You're that little light outside the tunnel. That light is what gives me hope. When I leave all this behind, I'll touch the light and feel the warmth of the light. I can't wait for the tunnel to end, and even if it doesn't, I'll always admire the light from a distance.
+  </p>
+
+  <button onclick="goCards()">Things I Love About You 💗</button>
+</div>
+
+<!-- LOVE -->
+<div id="love" class="screen">
+  <h2>💖 Tap each one</h2>
+  <div id="cards"></div>
+  <button onclick="goGift()">Final Surprise 🎁</button>
+</div>
+
+<!-- GIFT -->
+<div id="gift" class="screen">
+  <h2>🎁</h2>
+  <div id="gifts" class="hidden">
+    <h3>I like you… more than words can hold ❤️</h3>
+  </div>
+  <button onclick="openGift()">Open Gift</button>
+</div>
+
+</div>
+
+<script>
+
+/* SHOW APP AFTER NETFLIX INTRO */
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("app").style.display = "block";
+
+  startMusic();
+}, 4000);
+
+/* MUSIC RESTORED */
+function startMusic(){
+  let music = document.getElementById("music");
+  music.src = "https://www.youtube.com/embed/ebocGBv9foE?autoplay=1&loop=1&playlist=ebocGBv9foE";
+}
+
+/* NAVIGATION */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* CHAT */
+function goChat(){
+  show("chat");
+
+  const chat = document.getElementById("chatBox");
+  const msgs = [
+    ["me","Hey…"],
+    ["her","Hi 😊"],
+    ["me","I made something for you"],
+    ["her","What is it?"],
+    ["me","Something special ❤️"]
+  ];
+
+  let i = 0;
+  let t = setInterval(() => {
+    if(i >= msgs.length) return clearInterval(t);
+
+    let d = document.createElement("div");
+    d.className = "msg " + msgs[i][0];
+    d.innerText = msgs[i][1];
+    chat.appendChild(d);
+
+    chat.scrollTop = chat.scrollHeight;
+    i++;
+  }, 900);
+}
+
+/* LETTER */
+function goLetter(){
+  show("letter");
+}
+
+/* CARDS */
+const loves = [
+ "Your smile 😊",
+ "Your eyes ✨",
+ "Your laugh 😂",
+ "Your hugs 🤍",
+ "Your voice 🎧",
+ "Your mind 🧠",
+ "Your vibe 💫",
+ "YOU ❤️"
+];
+
+let i = 0;
+
+function goCards(){
+  show("love");
+  addCard();
+}
+
+function addCard(){
+  if(i >= loves.length) return;
+
+  let c = document.createElement("div");
+  c.className = "card";
+  c.innerText = loves[i];
+  c.onclick = () => {
+    createHearts();
+    addCard();
+  };
+
+  document.getElementById("cards").appendChild(c);
+  i++;
+}
+
+/* GIFT */
+function goGift(){
+  show("gift");
+}
+
+function openGift(){
+  document.getElementById("gifts").classList.remove("hidden");
+  createHearts();
+}
+
+/* HEARTS */
+function createHearts(){
+  for(let i=0;i<10;i++){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = Math.random()*20 + 10 + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+
+document.addEventListener("click", createHearts);
+
+/* BACKGROUND */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let dots = [];
+
+for(let i=0;i<60;i++){
+  dots.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*3
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(255,105,180,0.3)";
+
+  dots.forEach(d=>{
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fill();
+    d.y -= 0.5;
+    if(d.y < 0) d.y = canvas.height;
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+</script>
+
+</body>
+  </html>
